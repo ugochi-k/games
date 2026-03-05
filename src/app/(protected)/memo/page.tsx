@@ -11,6 +11,9 @@ type MemoRow = {
   created_at: string
 }
 
+const stripHtml = (html: string) =>
+  html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim()
+
 const Memo = () => {
   const defaultBtnCss =
     "bg-white/10 rounded-full transition-all h-fit p-3 cursor-pointer flex items-center gap-1 text-sm font-bold"
@@ -304,8 +307,8 @@ const Memo = () => {
                   <h3 className="font-bold mb-1">
                     {memo.title || "（無題）"}
                   </h3>
-                  <p className="text-sm text-white/80 whitespace-pre-wrap line-clamp-3">
-                    {memo.content}
+                  <p className="text-sm text-white/80 line-clamp-3">
+                    {memo.content ? stripHtml(memo.content) : ''}
                   </p>
                   <p className="mt-1 text-[10px] text-white/40">
                     {new Date(memo.created_at).toLocaleString()}
